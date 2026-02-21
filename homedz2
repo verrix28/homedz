@@ -1,0 +1,84 @@
+public class Products {
+    private int id;
+    private String name;
+    private double price;
+
+    public Products(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(name,id,price);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Products products = new Products(1, "Milk", 89.9);
+        Products products1 = new Products(2, "Cookies", 133.9);
+        Products products2 = new Products(3, "Bread", 45.5);
+        Products products3 = new Products(4, "Eggs", 68.9);
+        Products products4 = new Products(5, "Meat", 354.7);
+        Products products5 = new Products(6, "Banana", 12.5);
+
+        ArrayList<Products> productsList = new ArrayList<>(Arrays.asList(products, products1, products2, products3, products4, products5));
+
+        productsList.sort(Comparator.comparing(Products::getName));
+        System.out.println("по имени:");
+        for (Products p : productsList) {
+            System.out.println(p);
+        }
+
+        productsList.sort(Comparator.comparing(Products::getPrice).reversed());
+        System.out.println("по убыванию цены:");
+        for (Products p : productsList) {
+            System.out.println(p);
+        }
+
+        Products mostExpensive = null;
+        double maxPrice = 0;
+        System.out.println("дорогой продукт:");
+        for (Products p : productsList) {
+            if (p.getPrice() > maxPrice) {
+                maxPrice = p.getPrice();
+                mostExpensive = p;
+            }
+        }
+        System.out.println(mostExpensive);
+
+        double totalPrice = 0;
+        System.out.println("cредняя цена:");
+        for (Products p : productsList) {
+            totalPrice += p.getPrice();
+        }
+        System.out.println(totalPrice / productsList.size());
+
+    }
+}
