@@ -1,0 +1,19 @@
+public class Main {
+    public static void main(String[] args) {
+        Queue<String> tasks = new ArrayDeque<>();
+
+        tasks.add("Помыть посуду");
+        tasks.add("Сделать домашнее задание");
+        tasks.add("Сходить в магазин");
+        tasks.add("Позвонить родителям");
+        tasks.add("Почитать книгу");
+
+        while (!tasks.isEmpty()) {
+            String vipolnenieTask = tasks.poll();
+            System.out.println("Выполняется: " + vipolnenieTask);
+        }
+
+        System.out.println("Все задачи выполнены!");
+
+    }
+}
